@@ -14,7 +14,7 @@
       "fee": 0,
       "name": "Coinbase One Card",
       "note": "全场比特币返现，按 Coinbase 资产分档",
-      "page_hash": null,
+      "page_hash": "bfe06e73ca56e3195ff6fb20600c0abe0ba9fa71dbd457a79d4969c0cf372f39",
       "rates": {
         "daily": 2,
         "dining": 2,
@@ -100,7 +100,8 @@
     "2026-12-24 Coinbase One Card 官网抓取失败（RemoteDisconnected: Remote end closed connection without response），保留旧数据",
     "2026-12-24 Costco Anywhere Visa by Citi 首次记录官网页面 hash，后续每日对比",
     "2026-12-24 BofA Unlimited Cash Rewards 首次记录官网页面 hash，后续每日对比",
-    "2026-12-24 United Quest 首次记录官网页面 hash，后续每日对比"
+    "2026-12-24 United Quest 首次记录官网页面 hash，后续每日对比",
+    "2026-12-24 Coinbase One Card 首次记录官网页面 hash，后续每日对比"
   ],
   "last_checked": "2026-12-24"
 }
