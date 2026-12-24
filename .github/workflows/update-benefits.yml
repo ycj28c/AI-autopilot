@@ -1,1 +1,44 @@
+name: Update card benefits data
+
+# 每日自动核查四张卡的发卡行官网页面有无变化，更新 data.json 并 push。
+# 注意：脚本只做页面 hash 变化检测，不能理解 benefits 语义变化；
+# changelog 出现「待人工核实」时由 Muse 定时任务对照官网核实并修订内容。
+on:
+  schedule:
+    # 每天 17:00 UTC ≈ 美西上午 9:00（冬令时 PST）/ 10:00（夏令时 PDT），
+    # 夏令时漂移 1 小时可接受。
+    - cron: "0 17 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-benefits
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check issuer pages and update data.json
+        run: python3 scripts/update_benefits.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- data.json; then
+            echo "data.json 无变化，不提交"
+            exit 0
+          fi
+          git add data.json
+          git commit -m "chore: daily benefits check $(date -u +%F) (auto)"
+          git push
 
