@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ralph Yang · 信用卡小站 (Demo)</title>
+<title>Ralph Yang · 信用卡小站</title>
 <style>
   :root{--bg:#0f1420;--card:#1a2233;--text:#e8ecf4;--muted:#9aa7bd;--accent:#f5b942;--line:#2a3550}
   *{box-sizing:border-box} body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text)}
@@ -14,11 +14,12 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
   .card h3{margin:0 0 6px;font-size:16px}
-  .tag{display:inline-block;background:#263354;color:#bcd0ff;border-radius:20px;padding:2px 10px;font-size:12px;margin-right:6px}
-  .bonus{color:var(--accent);font-weight:700;font-size:18px;margin:8px 0 2px}
-  .muted{color:var(--muted);font-size:13px;line-height:1.6}
-  button{background:var(--accent);border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer}
+  .tag{display:inline-block;background:#263354;color:#bcd0ff;border-radius:20px;padding:2px 10px;font-size:12px;margin:0 6px 6px 0}
+  .muted{color:var(--muted);font-size:13px;line-height:1.7}
+  .big{color:var(--accent);font-weight:700;font-size:20px}
+  button{background:var(--accent);border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;margin:2px}
   button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+  button.on{background:var(--accent);color:#111}
   input,select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#121a2b;color:var(--text);margin-bottom:10px}
   .row{display:flex;gap:10px}.row>*{flex:1}
   footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 20px 50px;line-height:1.8}
@@ -27,87 +28,122 @@
 <body>
 <header>
   <h1>💳 Ralph Yang 的信用卡小站</h1>
-  <p>记录热门新卡 · 管理我自己的卡 · 按已有卡推荐下一张（Demo）</p>
+  <p>热门新卡记录 · 我的卡包 · 这笔刷哪张 · 下一张推荐</p>
 </header>
 <main>
-  <h2>🔥 热门新卡 / 开卡奖励</h2>
+  <h2>🔥 热门卡</h2>
+  <div id="filters" style="margin-bottom:12px"></div>
   <div class="grid" id="hot"></div>
 
-  <h2>👛 我的卡</h2>
+  <h2>👛 我的卡包 <span class="muted" id="wallet-sum"></span></h2>
   <div class="grid" id="mine"></div>
   <div class="card" style="margin-top:14px">
-    <h3>添加我自己的卡</h3>
+    <h3>手动添加我自己的卡</h3>
     <div class="row">
-      <input id="f-name" placeholder="卡名，如 Chase Sapphire Preferred">
+      <input id="f-name" placeholder="卡名">
+      <input id="f-bank" placeholder="发卡行">
+    </div>
+    <div class="row">
       <select id="f-cat">
-        <option value="travel">旅行</option><option value="dining">餐饮</option>
-        <option value="grocery">超市</option><option value="gas">加油</option>
-        <option value="cashback">返现</option><option value="airline">航空</option>
+        <option value="travel">旅行最强</option><option value="dining">餐饮最强</option>
+        <option value="grocery">买菜最强</option><option value="gas">加油最强</option>
+        <option value="daily">日常返现</option><option value="airline">航空</option>
         <option value="hotel">酒店</option>
       </select>
-    </div>
-    <div class="row">
+      <input id="f-rate" type="number" step="0.1" placeholder="最强场景回报 %/x">
       <input id="f-fee" type="number" placeholder="年费 $">
-      <input id="f-date" type="date" title="开卡日期">
     </div>
+    <input id="f-note" placeholder="备注（开卡日期、奖励进度等）">
     <button onclick="addCard()">添加</button>
-    <span class="muted">数据只存在你自己浏览器的 localStorage 里，不上传。</span>
+    <span class="muted">卡包只存在你自己浏览器的 localStorage，不上传。</span>
   </div>
 
-  <h2>🎯 为你推荐</h2>
+  <h2>🧾 这笔刷哪张</h2>
+  <div class="card">
+    <div class="row" id="scene-btns"></div>
+    <div class="row" style="margin-top:10px">
+      <input id="amt" type="number" placeholder="金额 $" value="100">
+    </div>
+    <div id="swipe-result" class="muted">先把卡加入卡包，这里会算哪张回报最高。</div>
+  </div>
+
+  <h2>🎯 下一张值得考虑</h2>
   <div class="grid" id="rec"></div>
   <p class="muted" id="rec-note"></p>
 </main>
 <footer>
-  Demo 数据为示例，奖励金额与条款请以发卡行官网为准，申请前请核实。<br>
+  卡片回报为公开资料整理，开卡奖励与条款随时变化，申请前请以发卡行官网为准并核实。<br>
   Built with Muse · AI-autopilot
 </footer>
 <script>
-// 示例热门卡数据（demo）：后续可由 AI 定期抓取官网更新
+// 热门卡数据：rates 为各场景回报（%/x 近似），后续可由 AI 定期核官网更新
 const HOT = [
-  {name:"Chase Sapphire Preferred", cat:"travel", bonus:"示例：开卡奖励以官网为准", fee:95, note:"旅行/餐饮 3x，UR 点数灵活"},
-  {name:"Amex Gold", cat:"dining", bonus:"示例：开卡奖励以官网为准", fee:325, note:"餐饮/超市 4x MR"},
-  {name:"Capital One Venture X", cat:"travel", bonus:"示例：开卡奖励以官网为准", fee:395, note:"所有消费 2x，旅行报销"},
-  {name:"Citi Double Cash", cat:"cashback", bonus:"示例：开卡奖励以官网为准", fee:0, note:"无脑 2% 返现"},
-  {name:"United Quest", cat:"airline", bonus:"示例：开卡奖励以官网为准", fee:250, note:"UA 里程 + 免费托运行李"},
-  {name:"World of Hyatt", cat:"hotel", bonus:"示例：开卡奖励以官网为准", fee:95, note:"每年一晚免费房"},
+  {name:"Chase Sapphire Preferred", bank:"Chase", cat:"travel", fee:95,  rates:{travel:5,dining:3,grocery:1,gas:3,daily:1}, note:"UR 点数，旅行/餐饮强"},
+  {name:"Amex Gold", bank:"Amex", cat:"dining", fee:325, rates:{travel:3,dining:4,grocery:4,gas:1,daily:1}, note:"餐饮/超市 4x MR"},
+  {name:"Capital One Venture X", bank:"Capital One", cat:"travel", fee:395, rates:{travel:10,dining:2,grocery:2,gas:2,daily:2}, note:"全场 2x，旅行门户更高"},
+  {name:"Citi Double Cash", bank:"Citi", cat:"daily", fee:0, rates:{travel:2,dining:2,grocery:2,gas:2,daily:2}, note:"无脑 2%"},
+  {name:"Discover it Cash Back", bank:"Discover", cat:"daily", fee:0, rates:{travel:1,dining:1,grocery:1,gas:1,daily:1}, note:"季度类别 5% 轮换"},
+  {name:"Chase Freedom Unlimited", bank:"Chase", cat:"daily", fee:0, rates:{travel:5,dining:3,grocery:1.5,gas:1.5,daily:1.5}, note:"日常 1.5x，可转 UR"},
+  {name:"United Quest", bank:"Chase", cat:"airline", fee:250, rates:{travel:3,dining:2,grocery:1,gas:1,daily:1}, note:"UA 里程 + 托运行李"},
+  {name:"World of Hyatt", bank:"Chase", cat:"hotel", fee:95, rates:{travel:2,dining:2,grocery:1,gas:1,daily:1}, note:"每年一晚免费房"},
 ];
-const CAT = {travel:"旅行",dining:"餐饮",grocery:"超市",gas:"加油",cashback:"返现",airline:"航空",hotel:"酒店"};
+const CAT = {travel:"旅行",dining:"餐饮",grocery:"买菜",gas:"加油",daily:"日常",airline:"航空",hotel:"酒店",free:"无年费",all:"全部"};
 let mine = JSON.parse(localStorage.getItem("myCards") || "[]");
+let filter = "all", scene = "dining";
 
+function ratesOf(c){ if(c.rates) return c.rates; const r={travel:1,dining:1,grocery:1,gas:1,daily:1}; r[c.cat]=c.rate||1; return r; }
 function cardHTML(c, btn){
+  const r=ratesOf(c);
+  const top=Object.entries(r).sort((a,b)=>b[1]-a[1]).slice(0,3)
+    .map(([k,v])=>`${CAT[k]} ${v}x`).join(" · ");
   return `<div class="card"><h3>${c.name}</h3>
-    <span class="tag">${CAT[c.cat]||c.cat}</span><span class="tag">年费 $${c.fee??"?"}</span>
-    ${c.bonus?`<div class="bonus">${c.bonus}</div>`:""}
-    <div class="muted">${c.note||""}${c.date?`<br>开卡：${c.date}`:""}</div>
-    ${btn||""}</div>`;
+    <span class="tag">${c.bank||""}</span><span class="tag">${CAT[c.cat]||c.cat}</span><span class="tag">年费 $${c.fee??0}</span>
+    <div class="muted">${top}<br>${c.note||""}</div>${btn||""}</div>`;
 }
 function render(){
-  document.getElementById("hot").innerHTML = HOT.map((c,i)=>
-    cardHTML(c, `<div style="margin-top:10px"><button class="ghost" onclick="ownHot(${i})">我已有这张</button></div>`)).join("");
+  document.getElementById("filters").innerHTML =
+    ["all","travel","dining","grocery","daily","free"].map(f=>
+      `<button class="${filter===f?'on':'ghost'}" onclick="filter='${f}';render()">${CAT[f]}</button>`).join("");
+  const list = HOT.filter(c=> filter==="all" || (filter==="free" ? c.fee===0 : c.cat===filter));
+  document.getElementById("hot").innerHTML = list.map(c=>{
+    const i=HOT.indexOf(c), owned=mine.some(m=>m.name===c.name);
+    return cardHTML(c, `<div style="margin-top:10px"><button ${owned?'class="ghost" disabled':''} onclick="ownHot(${i})">${owned?'已在卡包':'加入我的卡包'}</button></div>`);
+  }).join("");
+  const totalFee = mine.reduce((s,c)=>s+(+c.fee||0),0);
+  document.getElementById("wallet-sum").textContent = mine.length?`（${mine.length} 张，年费合计 $${totalFee}/年）`:"";
   document.getElementById("mine").innerHTML = mine.length
-    ? mine.map((c,i)=>cardHTML(c,`<div style="margin-top:10px"><button class="ghost" onclick="delCard(${i})">删除</button></div>`)).join("")
-    : `<div class="card muted">还没有添加。把你现有的卡加进来，推荐会更准。</div>`;
-  // 推荐逻辑：排除已有的卡；优先补齐你还没有的类别；同类里年费低的排前
-  const ownedNames = new Set(mine.map(c=>c.name.toLowerCase()));
-  const ownedCats = new Set(mine.map(c=>c.cat));
-  const recs = HOT.filter(c=>!ownedNames.has(c.name.toLowerCase()))
-    .sort((a,b)=> (ownedCats.has(a.cat)-ownedCats.has(b.cat)) || (a.fee-b.fee))
-    .slice(0,3);
-  document.getElementById("rec").innerHTML = recs.map(c=>cardHTML(c)).join("");
+    ? mine.map((c,i)=>cardHTML(c,`<div style="margin-top:10px"><button class="ghost" onclick="delCard(${i})">移除</button></div>`)).join("")
+    : `<div class="card muted">卡包是空的。从上面热门卡点「加入我的卡包」，或在下面手动添加。</div>`;
+  document.getElementById("scene-btns").innerHTML =
+    ["dining","grocery","travel","gas","daily"].map(s=>
+      `<button class="${scene===s?'on':'ghost'}" onclick="scene='${s}';render()">${CAT[s]}</button>`).join("");
+  const amt = +document.getElementById("amt").value || 0;
+  if(mine.length && amt>0){
+    const best=[...mine].sort((a,b)=>ratesOf(b)[scene]-ratesOf(a)[scene])[0];
+    const rate=ratesOf(best)[scene];
+    document.getElementById("swipe-result").innerHTML =
+      `${CAT[scene]} $${amt} 刷 <span class="big">${best.name}</span>，回报 ${rate}x，预计拿回约 $${(amt*rate/100).toFixed(2)}（点数按 1¢ 估）。`;
+  }
+  const ownedNames=new Set(mine.map(c=>c.name.toLowerCase()));
+  const ownedCats=new Set(mine.map(c=>c.cat));
+  const recs=HOT.filter(c=>!ownedNames.has(c.name.toLowerCase()))
+    .sort((a,b)=>(ownedCats.has(a.cat)-ownedCats.has(b.cat))||(a.fee-b.fee)).slice(0,3);
+  document.getElementById("rec").innerHTML=recs.map(c=>cardHTML(c)).join("");
   document.getElementById("rec-note").textContent = mine.length
-    ? `根据你已有的 ${mine.length} 张卡（覆盖类别：${[...ownedCats].map(c=>CAT[c]).join("、")}），优先推荐补齐你还没有的类别。`
-    : "先添加你自己的卡，这里会按你缺的类别来推荐。";
+    ? `按你卡包缺的类别优先推荐（已有类别：${[...ownedCats].map(c=>CAT[c]).join("、")}）。`
+    : "先添加你自己的卡，推荐会按你缺的类别来排。";
   localStorage.setItem("myCards", JSON.stringify(mine));
 }
 function addCard(){
   const name=document.getElementById("f-name").value.trim(); if(!name) return alert("先填卡名");
-  mine.push({name, cat:document.getElementById("f-cat").value,
-    fee:+document.getElementById("f-fee").value||0, date:document.getElementById("f-date").value});
+  mine.push({name, bank:document.getElementById("f-bank").value.trim(),
+    cat:document.getElementById("f-cat").value, rate:+document.getElementById("f-rate").value||1,
+    fee:+document.getElementById("f-fee").value||0, note:document.getElementById("f-note").value.trim()});
   document.getElementById("f-name").value=""; render();
 }
-function ownHot(i){ const c=HOT[i]; if(!mine.some(m=>m.name===c.name)) mine.push({name:c.name,cat:c.cat,fee:c.fee}); render(); }
+function ownHot(i){ const c=HOT[i]; if(!mine.some(m=>m.name===c.name)) mine.push({...c}); render(); }
 function delCard(i){ mine.splice(i,1); render(); }
+document.getElementById("amt").addEventListener("input", render);
 render();
 </script>
 </body>
