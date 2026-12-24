@@ -1,0 +1,106 @@
+{
+  "cards": [
+    {
+      "bank": "Coinbase / First Electronic Bank",
+      "benefits": [
+        "无年费，但须保持付费 Coinbase One 会员（Basic 须年付 $49.99/年）",
+        "返现分档：资产 <$10k 为 2%，$10k–$50k 为 2.5%，$50k–$200k 为 3%，≥$200k 为 4%",
+        "2.5%/3%/4% 档每月前 $10,000 消费适用，超出部分 2%",
+        "奖励默认比特币，可改选其他加密货币/股票/现金/USDC",
+        "Coinbase One Travel 门户消费 5% 返现",
+        "Preferred/Premium 年付会员另有旅行门户 credit（$100/年 / $600/年）"
+      ],
+      "cat": "daily",
+      "fee": 0,
+      "name": "Coinbase One Card",
+      "note": "全场比特币返现，按 Coinbase 资产分档",
+      "page_hash": null,
+      "rates": {
+        "daily": 2,
+        "dining": 2,
+        "gas": 2,
+        "grocery": 2,
+        "travel": 2
+      },
+      "source_url": "https://www.coinbase.com/creditcard"
+    },
+    {
+      "bank": "Citi",
+      "benefits": [
+        "无年费（须保持付费 Costco 会员），卡同时作 Costco 会员卡",
+        "Costco 加油 5%；其他加油/EV 充电 4%（两类合计每年首 $7,000，超出 1%）",
+        "餐饮与合格旅行（含 Costco Travel）3%",
+        "Costco 及 Costco.com 其他消费 2%；其他消费 1%",
+        "返现每年 2 月账单后以 reward certificate 发放，可在美国 Costco 兑现金或商品",
+        "无境外交易费"
+      ],
+      "cat": "gas",
+      "fee": 0,
+      "name": "Costco Anywhere Visa by Citi",
+      "note": "Costco 加油 5%，餐饮/旅行 3%",
+      "page_hash": "9beedd6005076095ea77c2720fe92439cafc2a6ed5a205b3a2d882f5aae57ecf",
+      "rates": {
+        "daily": 1,
+        "dining": 3,
+        "gas": 5,
+        "grocery": 1,
+        "travel": 3
+      },
+      "source_url": "https://www.citi.com/credit-cards/costco-anywhere-visa-card"
+    },
+    {
+      "bank": "Bank of America",
+      "benefits": [
+        "无年费，全场无限 1.5% cash back，奖励账户存续期间不过期",
+        "BofA Rewards（原 Preferred Rewards）加成：Member +10%（1.65%）、Preferred Plus +25%（1.875%）、Preferred Honors +50%（2.25%）、Premier +75%（2.625%）",
+        "新户 offer（官网当前）：90 天内消费 $1,000 得 $250 bonus；首 15 个账单周期 0% intro APR（以官网条款为准）"
+      ],
+      "cat": "daily",
+      "fee": 0,
+      "name": "BofA Unlimited Cash Rewards",
+      "note": "全场 1.5%，BofA Rewards 会员最高 2.625%",
+      "page_hash": "b18d31807ec3d7933ed55544769c5e214e1d3b074c4e7fe51a811e484153d6df",
+      "rates": {
+        "daily": 1.5,
+        "dining": 1.5,
+        "gas": 1.5,
+        "grocery": 1.5,
+        "travel": 1.5
+      },
+      "source_url": "https://www.bankofamerica.com/credit-cards/products/unlimited-cash-back-credit-card/"
+    },
+    {
+      "bank": "Chase",
+      "benefits": [
+        "年费 $350；每年 $200 United TravelBank credit（开户及每个周年自动到账）",
+        "本人+1 名同行者各 2 件免费托运行李（UA 自营航班，须用此卡购票并填 MileagePlus 号）",
+        "里程：UA 消费 4x（合格航班总计最高 10x），餐饮/其他旅行/流媒体 2x，其他 1x",
+        "里程票 10% 以上折扣；周年 10,000 里程票折扣，年消费满 $20,000 再得一个",
+        "rideshare credit 每年最高 $100（1–11 月每月 $8、12 月 $12，须 enroll）",
+        "Renowned Hotels credit 最高 $150/年；Avis/Budget 租车 TravelBank 最高 $80/年；JSX credit 最高 $150/年",
+        "Instacart credit 每月 $10+$5、每年最高 $180（至 2027-12-31）",
+        "Global Entry/TSA PreCheck/NEXUS credit 最高 $120/4 年；机上消费 25% statement credit；无境外交易费；优先登机"
+      ],
+      "cat": "airline",
+      "fee": 350,
+      "name": "United Quest",
+      "note": "UA 里程 + 2 件免费托运行李 + $200 TravelBank",
+      "page_hash": "79de76bdb84e037de7bd3951202c7bdc03e2f45230c38c0f812f30bdbe206104",
+      "rates": {
+        "daily": 1,
+        "dining": 2,
+        "gas": 1,
+        "grocery": 1,
+        "travel": 4
+      },
+      "source_url": "https://www.chase.com/personal/credit-cards/united/united-quest-card"
+    }
+  ],
+  "changelog": [
+    "2026-12-24 Coinbase One Card 官网抓取失败（RemoteDisconnected: Remote end closed connection without response），保留旧数据",
+    "2026-12-24 Costco Anywhere Visa by Citi 首次记录官网页面 hash，后续每日对比",
+    "2026-12-24 BofA Unlimited Cash Rewards 首次记录官网页面 hash，后续每日对比",
+    "2026-12-24 United Quest 首次记录官网页面 hash，后续每日对比"
+  ],
+  "last_checked": "2026-12-24"
+}

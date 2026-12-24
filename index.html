@@ -99,9 +99,10 @@ const HOT = [
   {name:"World of Hyatt", bank:"Chase", cat:"hotel", fee:95, rates:{travel:2,dining:2,grocery:1,gas:1,daily:1}, note:"每年一晚免费房"},
 ];
 
-// 我的卡（用户持有）：benefits 每日核查官网更新，BENEFITS_UPDATED 为最后核查日期
-const BENEFITS_UPDATED = "2026-12-24";
-const MY_CARDS = [
+// 我的卡（用户持有）：benefits 数据在 data.json，由 GitHub Actions 每日抓取官网检测变化并更新 last_checked；
+// 下面是内嵌回退数据，fetch data.json 失败时用它渲染，保证页面永不空白。
+let BENEFITS_UPDATED = "2026-12-24";
+const FALLBACK_CARDS = [
   {name:"Coinbase One Card", bank:"Coinbase / First Electronic Bank", cat:"daily", fee:0,
    rates:{travel:2,dining:2,grocery:2,gas:2,daily:2},
    note:"全场比特币返现，按 Coinbase 资产分档",
@@ -142,17 +143,27 @@ const MY_CARDS = [
      "Global Entry/TSA PreCheck/NEXUS credit 最高 $120/4 年；机上消费 25% statement credit；无境外交易费；优先登机"],
    source:"https://www.chase.com/personal/credit-cards/united/united-quest-card"},
 ];
-HOT.push(...MY_CARDS.filter(c=>!HOT.some(h=>h.name===c.name)));
 const CAT = {travel:"旅行",dining:"餐饮",grocery:"买菜",gas:"加油",daily:"日常",airline:"航空",hotel:"酒店",free:"无年费",all:"全部"};
+let MY_CARDS = FALLBACK_CARDS;
 let mine = JSON.parse(localStorage.getItem("myCards") || "[]");
-// 首次访问把我的 4 张卡种进卡包；之后每次加载用代码里的最新 benefits 刷新这 4 张（不动手动添加的卡，删掉的种子卡不复活）
-if(!localStorage.getItem("myCardsSeededV1")){
-  for(const c of MY_CARDS) if(!mine.some(m=>m.name===c.name)) mine.push({...c});
-  localStorage.setItem("myCardsSeededV1","1");
-}
-mine = mine.map(m=>{ const seed=MY_CARDS.find(c=>c.name===m.name);
-  return seed ? {...m, bank:seed.bank, cat:seed.cat, fee:seed.fee, rates:seed.rates, note:seed.note, benefits:seed.benefits, source:seed.source} : m; });
 let filter = "all", scene = "dining";
+
+// 把一组卡数据（内嵌回退或 data.json）应用到热门卡与卡包：
+// 首次访问把我的 4 张卡种进卡包；之后用最新 benefits 刷新这 4 张（不动手动添加的卡，删掉的种子卡不复活）
+function applyCards(cards, lastChecked){
+  MY_CARDS = cards;
+  if(lastChecked) BENEFITS_UPDATED = lastChecked;
+  for(const c of MY_CARDS){
+    const h = HOT.find(x=>x.name===c.name);
+    if(h) Object.assign(h, c); else HOT.push({...c});
+  }
+  if(!localStorage.getItem("myCardsSeededV1")){
+    for(const c of MY_CARDS) if(!mine.some(m=>m.name===c.name)) mine.push({...c});
+    localStorage.setItem("myCardsSeededV1","1");
+  }
+  mine = mine.map(m=>{ const seed=MY_CARDS.find(c=>c.name===m.name);
+    return seed ? {...m, bank:seed.bank, cat:seed.cat, fee:seed.fee, rates:seed.rates, note:seed.note, benefits:seed.benefits, source:seed.source} : m; });
+}
 
 function ratesOf(c){ if(c.rates) return c.rates; const r={travel:1,dining:1,grocery:1,gas:1,daily:1}; r[c.cat]=c.rate||1; return r; }
 function cardHTML(c, btn){
@@ -175,7 +186,7 @@ function render(){
     const i=HOT.indexOf(c), owned=mine.some(m=>m.name===c.name);
     return cardHTML(c, `<div style="margin-top:10px"><button ${owned?'class="ghost" disabled':''} onclick="ownHot(${i})">${owned?'已在卡包':'加入我的卡包'}</button></div>`);
   }).join("");
-  document.getElementById("benefits-updated").textContent = `benefits 最后核查更新：${BENEFITS_UPDATED}（每日核查发卡行官网，有变化当天更新）`;
+  document.getElementById("benefits-updated").textContent = `benefits 最后核查更新：${BENEFITS_UPDATED}（GitHub Actions 每日自动核查发卡行官网页面变化）`;
   const totalFee = mine.reduce((s,c)=>s+(+c.fee||0),0);
   document.getElementById("wallet-sum").textContent = mine.length?`（${mine.length} 张，年费合计 $${totalFee}/年）`:"";
   document.getElementById("mine").innerHTML = mine.length
@@ -211,7 +222,16 @@ function addCard(){
 function ownHot(i){ const c=HOT[i]; if(!mine.some(m=>m.name===c.name)) mine.push({...c}); render(); }
 function delCard(i){ mine.splice(i,1); render(); }
 document.getElementById("amt").addEventListener("input", render);
+// 先用内嵌回退数据渲染，再 fetch data.json 刷新为每日自动更新的数据；fetch 失败就保留回退数据
+applyCards(FALLBACK_CARDS, BENEFITS_UPDATED);
 render();
+fetch("data.json", {cache:"no-cache"})
+  .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data=>{
+    const cards = (data.cards||[]).map(c=>({...c, source:c.source_url||c.source}));
+    if(cards.length){ applyCards(cards, data.last_checked); render(); }
+  })
+  .catch(()=>{ /* 保留内嵌回退数据 */ });
 </script>
 </body>
 </html>
