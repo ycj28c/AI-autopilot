@@ -5,29 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ralph Yang · 信用卡小站</title>
 <style>
-  :root{--bg:#0f1420;--card:#1a2233;--text:#e8ecf4;--muted:#9aa7bd;--accent:#f5b942;--line:#2a3550}
-  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text)}
-  header{padding:40px 20px 10px;text-align:center}
-  header h1{margin:0;font-size:30px} header p{color:var(--muted)}
-  main{max-width:960px;margin:0 auto;padding:20px}
-  h2{margin:32px 0 12px;font-size:20px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-  .card h3{margin:0 0 6px;font-size:16px}
-  .tag{display:inline-block;background:#263354;color:#bcd0ff;border-radius:20px;padding:2px 10px;font-size:12px;margin:0 6px 6px 0}
-  .muted{color:var(--muted);font-size:13px;line-height:1.7}
-  .big{color:var(--accent);font-weight:700;font-size:20px}
-  button{background:var(--accent);border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;margin:2px}
-  button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
-  button.on{background:var(--accent);color:#111}
-  input,select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#121a2b;color:var(--text);margin-bottom:10px}
-  .row{display:flex;gap:10px}.row>*{flex:1}
-  footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 20px 50px;line-height:1.8}
+  :root{--bg:#f6f7fb;--card:#ffffff;--text:#0f172a;--muted:#64748b;--accent:#4f46e5;--accent2:#06b6d4;--line:#e5e7f0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+  header{padding:64px 20px 44px;text-align:center;color:#fff;background:linear-gradient(135deg,#312e81 0%,#4f46e5 55%,#0891b2 100%)}
+  header h1{margin:0;font-size:34px;letter-spacing:-.5px;font-weight:800}
+  header p{color:rgba(255,255,255,.82);margin:12px 0 0;font-size:15px}
+  main{max-width:1024px;margin:0 auto;padding:8px 20px 20px}
+  h2{margin:40px 0 14px;font-size:21px;letter-spacing:-.3px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -12px rgba(15,23,42,.12);transition:transform .15s ease,box-shadow .15s ease}
+  .card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(15,23,42,.05),0 16px 32px -12px rgba(79,70,229,.25)}
+  .card h3{margin:0 0 10px;font-size:16.5px;letter-spacing:-.2px}
+  .tag{display:inline-block;background:#eef2ff;color:#4338ca;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:600;margin:0 6px 8px 0}
+  .muted{color:var(--muted);font-size:13.5px;line-height:1.75}
+  .big{color:var(--accent);font-weight:800;font-size:20px}
+  button{background:linear-gradient(135deg,var(--accent),#6366f1);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:600;font-size:14px;cursor:pointer;margin:2px;transition:opacity .15s}
+  button:hover{opacity:.9}
+  button.ghost{background:#fff;color:var(--muted);border:1px solid var(--line)}
+  button.ghost:hover{color:var(--accent);border-color:#c7d2fe}
+  button.on{background:var(--text);color:#fff}
+  button:disabled{opacity:.55;cursor:default}
+  input,select{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:#fbfcfe;color:var(--text);margin-bottom:10px;font-size:14px;outline:none}
+  input:focus,select:focus{border-color:#a5b4fc;box-shadow:0 0 0 3px rgba(99,102,241,.15)}
+  .row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;padding:36px 20px 56px;line-height:1.9}
+  @media(max-width:560px){header{padding:44px 16px 34px}header h1{font-size:27px}}
 </style>
 </head>
 <body>
 <header>
-  <h1>💳 Ralph Yang 的信用卡小站</h1>
+  <h1>Ralph Yang 的信用卡小站</h1>
   <p>热门新卡记录 · 我的卡包 · 这笔刷哪张 · 下一张推荐</p>
 </header>
 <main>
