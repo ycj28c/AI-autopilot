@@ -39,6 +39,7 @@
 <header>
   <h1>Ralph Yang 的信用卡小站</h1>
   <p>热门新卡记录 · 我的卡包 · 这笔刷哪张 · 下一张推荐</p>
+  <p id="data-updated" style="display:inline-block;margin-top:16px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:13.5px;font-weight:600"></p>
 </header>
 <main>
   <h2>🔥 热门卡</h2>
@@ -165,6 +166,16 @@ function applyCards(cards, lastChecked){
     return seed ? {...m, bank:seed.bank, cat:seed.cat, fee:seed.fee, rates:seed.rates, note:seed.note, benefits:seed.benefits, source:seed.source} : m; });
 }
 
+function relativeDay(dateStr){
+  const parts = String(dateStr).split("-").map(Number);
+  if(parts.length!==3 || parts.some(isNaN)) return "";
+  const then = new Date(parts[0], parts[1]-1, parts[2]);
+  const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diff = Math.round((today - then) / 86400000);
+  if(diff<=0) return "今天";
+  if(diff===1) return "昨天";
+  return `${diff} 天前`;
+}
 function ratesOf(c){ if(c.rates) return c.rates; const r={travel:1,dining:1,grocery:1,gas:1,daily:1}; r[c.cat]=c.rate||1; return r; }
 function cardHTML(c, btn){
   const r=ratesOf(c);
@@ -186,7 +197,9 @@ function render(){
     const i=HOT.indexOf(c), owned=mine.some(m=>m.name===c.name);
     return cardHTML(c, `<div style="margin-top:10px"><button ${owned?'class="ghost" disabled':''} onclick="ownHot(${i})">${owned?'已在卡包':'加入我的卡包'}</button></div>`);
   }).join("");
-  document.getElementById("benefits-updated").textContent = `benefits 最后核查更新：${BENEFITS_UPDATED}（GitHub Actions 每日自动核查发卡行官网页面变化）`;
+  const rel = relativeDay(BENEFITS_UPDATED);
+  document.getElementById("data-updated").textContent = `数据更新于 ${BENEFITS_UPDATED}${rel?`（${rel}）`:""}`;
+  document.getElementById("benefits-updated").textContent = `benefits 最后核查更新：${BENEFITS_UPDATED}${rel?`（${rel}）`:""}（GitHub Actions 每日自动核查发卡行官网页面变化）`;
   const totalFee = mine.reduce((s,c)=>s+(+c.fee||0),0);
   document.getElementById("wallet-sum").textContent = mine.length?`（${mine.length} 张，年费合计 $${totalFee}/年）`:"";
   document.getElementById("mine").innerHTML = mine.length
