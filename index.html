@@ -19,6 +19,8 @@
   .card h3{margin:0 0 10px;font-size:16.5px;letter-spacing:-.2px}
   .tag{display:inline-block;background:#eef2ff;color:#4338ca;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:600;margin:0 6px 8px 0}
   .muted{color:var(--muted);font-size:13.5px;line-height:1.75}
+  ul.benefits{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.7}
+  ul.benefits li{margin:2px 0}
   .big{color:var(--accent);font-weight:800;font-size:20px}
   button{background:linear-gradient(135deg,var(--accent),#6366f1);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:600;font-size:14px;cursor:pointer;margin:2px;transition:opacity .15s}
   button:hover{opacity:.9}
@@ -44,6 +46,7 @@
   <div class="grid" id="hot"></div>
 
   <h2>👛 我的卡包 <span class="muted" id="wallet-sum"></span></h2>
+  <p class="muted" id="benefits-updated" style="margin:-6px 0 14px"></p>
   <div class="grid" id="mine"></div>
   <div class="card" style="margin-top:14px">
     <h3>手动添加我自己的卡</h3>
@@ -92,11 +95,63 @@ const HOT = [
   {name:"Citi Double Cash", bank:"Citi", cat:"daily", fee:0, rates:{travel:2,dining:2,grocery:2,gas:2,daily:2}, note:"无脑 2%"},
   {name:"Discover it Cash Back", bank:"Discover", cat:"daily", fee:0, rates:{travel:1,dining:1,grocery:1,gas:1,daily:1}, note:"季度类别 5% 轮换"},
   {name:"Chase Freedom Unlimited", bank:"Chase", cat:"daily", fee:0, rates:{travel:5,dining:3,grocery:1.5,gas:1.5,daily:1.5}, note:"日常 1.5x，可转 UR"},
-  {name:"United Quest", bank:"Chase", cat:"airline", fee:250, rates:{travel:3,dining:2,grocery:1,gas:1,daily:1}, note:"UA 里程 + 托运行李"},
+  {name:"United Quest", bank:"Chase", cat:"airline", fee:350, rates:{travel:4,dining:2,grocery:1,gas:1,daily:1}, note:"UA 里程 + 2 件免费托运行李 + $200 TravelBank"},
   {name:"World of Hyatt", bank:"Chase", cat:"hotel", fee:95, rates:{travel:2,dining:2,grocery:1,gas:1,daily:1}, note:"每年一晚免费房"},
 ];
+
+// 我的卡（用户持有）：benefits 每日核查官网更新，BENEFITS_UPDATED 为最后核查日期
+const BENEFITS_UPDATED = "2026-12-24";
+const MY_CARDS = [
+  {name:"Coinbase One Card", bank:"Coinbase / First Electronic Bank", cat:"daily", fee:0,
+   rates:{travel:2,dining:2,grocery:2,gas:2,daily:2},
+   note:"全场比特币返现，按 Coinbase 资产分档",
+   benefits:["无年费，但须保持付费 Coinbase One 会员（Basic 须年付 $49.99/年）",
+     "返现分档：资产 <$10k 为 2%，$10k–$50k 为 2.5%，$50k–$200k 为 3%，≥$200k 为 4%",
+     "2.5%/3%/4% 档每月前 $10,000 消费适用，超出部分 2%",
+     "奖励默认比特币，可改选其他加密货币/股票/现金/USDC",
+     "Coinbase One Travel 门户消费 5% 返现",
+     "Preferred/Premium 年付会员另有旅行门户 credit（$100/年 / $600/年）"],
+   source:"https://www.coinbase.com/creditcard"},
+  {name:"Costco Anywhere Visa by Citi", bank:"Citi", cat:"gas", fee:0,
+   rates:{travel:3,dining:3,grocery:1,gas:5,daily:1},
+   note:"Costco 加油 5%，餐饮/旅行 3%",
+   benefits:["无年费（须保持付费 Costco 会员），卡同时作 Costco 会员卡",
+     "Costco 加油 5%；其他加油/EV 充电 4%（两类合计每年首 $7,000，超出 1%）",
+     "餐饮与合格旅行（含 Costco Travel）3%",
+     "Costco 及 Costco.com 其他消费 2%；其他消费 1%",
+     "返现每年 2 月账单后以 reward certificate 发放，可在美国 Costco 兑现金或商品",
+     "无境外交易费"],
+   source:"https://www.citi.com/credit-cards/costco-anywhere-visa-card"},
+  {name:"BofA Unlimited Cash Rewards", bank:"Bank of America", cat:"daily", fee:0,
+   rates:{travel:1.5,dining:1.5,grocery:1.5,gas:1.5,daily:1.5},
+   note:"全场 1.5%，BofA Rewards 会员最高 2.625%",
+   benefits:["无年费，全场无限 1.5% cash back，奖励账户存续期间不过期",
+     "BofA Rewards（原 Preferred Rewards）加成：Member +10%（1.65%）、Preferred Plus +25%（1.875%）、Preferred Honors +50%（2.25%）、Premier +75%（2.625%）",
+     "新户 offer（官网当前）：90 天内消费 $1,000 得 $250 bonus；首 15 个账单周期 0% intro APR（以官网条款为准）"],
+   source:"https://www.bankofamerica.com/credit-cards/products/unlimited-cash-back-credit-card/"},
+  {name:"United Quest", bank:"Chase", cat:"airline", fee:350,
+   rates:{travel:4,dining:2,grocery:1,gas:1,daily:1},
+   note:"UA 里程 + 2 件免费托运行李 + $200 TravelBank",
+   benefits:["年费 $350；每年 $200 United TravelBank credit（开户及每个周年自动到账）",
+     "本人+1 名同行者各 2 件免费托运行李（UA 自营航班，须用此卡购票并填 MileagePlus 号）",
+     "里程：UA 消费 4x（合格航班总计最高 10x），餐饮/其他旅行/流媒体 2x，其他 1x",
+     "里程票 10% 以上折扣；周年 10,000 里程票折扣，年消费满 $20,000 再得一个",
+     "rideshare credit 每年最高 $100（1–11 月每月 $8、12 月 $12，须 enroll）",
+     "Renowned Hotels credit 最高 $150/年；Avis/Budget 租车 TravelBank 最高 $80/年；JSX credit 最高 $150/年",
+     "Instacart credit 每月 $10+$5、每年最高 $180（至 2027-12-31）",
+     "Global Entry/TSA PreCheck/NEXUS credit 最高 $120/4 年；机上消费 25% statement credit；无境外交易费；优先登机"],
+   source:"https://www.chase.com/personal/credit-cards/united/united-quest-card"},
+];
+HOT.push(...MY_CARDS.filter(c=>!HOT.some(h=>h.name===c.name)));
 const CAT = {travel:"旅行",dining:"餐饮",grocery:"买菜",gas:"加油",daily:"日常",airline:"航空",hotel:"酒店",free:"无年费",all:"全部"};
 let mine = JSON.parse(localStorage.getItem("myCards") || "[]");
+// 首次访问把我的 4 张卡种进卡包；之后每次加载用代码里的最新 benefits 刷新这 4 张（不动手动添加的卡，删掉的种子卡不复活）
+if(!localStorage.getItem("myCardsSeededV1")){
+  for(const c of MY_CARDS) if(!mine.some(m=>m.name===c.name)) mine.push({...c});
+  localStorage.setItem("myCardsSeededV1","1");
+}
+mine = mine.map(m=>{ const seed=MY_CARDS.find(c=>c.name===m.name);
+  return seed ? {...m, bank:seed.bank, cat:seed.cat, fee:seed.fee, rates:seed.rates, note:seed.note, benefits:seed.benefits, source:seed.source} : m; });
 let filter = "all", scene = "dining";
 
 function ratesOf(c){ if(c.rates) return c.rates; const r={travel:1,dining:1,grocery:1,gas:1,daily:1}; r[c.cat]=c.rate||1; return r; }
@@ -106,7 +161,10 @@ function cardHTML(c, btn){
     .map(([k,v])=>`${CAT[k]} ${v}x`).join(" · ");
   return `<div class="card"><h3>${c.name}</h3>
     <span class="tag">${c.bank||""}</span><span class="tag">${CAT[c.cat]||c.cat}</span><span class="tag">年费 $${c.fee??0}</span>
-    <div class="muted">${top}<br>${c.note||""}</div>${btn||""}</div>`;
+    <div class="muted">${top}<br>${c.note||""}</div>
+    ${c.benefits?`<ul class="benefits">${c.benefits.map(b=>`<li>${b}</li>`).join("")}</ul>`:""}
+    ${c.source?`<div class="muted" style="margin-top:8px">来源：<a href="${c.source}" target="_blank" rel="noopener">发卡行官网</a></div>`:""}
+    ${btn||""}</div>`;
 }
 function render(){
   document.getElementById("filters").innerHTML =
@@ -117,6 +175,7 @@ function render(){
     const i=HOT.indexOf(c), owned=mine.some(m=>m.name===c.name);
     return cardHTML(c, `<div style="margin-top:10px"><button ${owned?'class="ghost" disabled':''} onclick="ownHot(${i})">${owned?'已在卡包':'加入我的卡包'}</button></div>`);
   }).join("");
+  document.getElementById("benefits-updated").textContent = `benefits 最后核查更新：${BENEFITS_UPDATED}（每日核查发卡行官网，有变化当天更新）`;
   const totalFee = mine.reduce((s,c)=>s+(+c.fee||0),0);
   document.getElementById("wallet-sum").textContent = mine.length?`（${mine.length} 张，年费合计 $${totalFee}/年）`:"";
   document.getElementById("mine").innerHTML = mine.length
