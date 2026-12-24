@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""每日核查四张卡的发卡行官网页面是否变化，更新 data.json。
+"""每日核查信用卡与券商奖励官网页面是否变化，更新 data.json 与 brokers-data.json。
 
 分工与局限（重要）：
 - 本脚本由 GitHub Actions 每日自动运行，只做「页面变化检测」：
@@ -25,7 +25,12 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-DATA_PATH = Path(__file__).resolve().parent.parent / "data.json"
+ROOT = Path(__file__).resolve().parent.parent
+# (数据文件, 条目列表键, 变化时待核实的内容描述)
+DATA_FILES = [
+    (ROOT / "data.json", "cards", "benefits"),
+    (ROOT / "brokers-data.json", "brokers", "奖励条款"),
+]
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
@@ -51,34 +56,40 @@ def fetch_hash(url: str) -> str:
     return hashlib.sha256(visible_text(raw).encode("utf-8")).hexdigest()
 
 
-def main() -> int:
-    data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+def check_file(path: Path, items_key: str, label: str, today: str) -> None:
+    if not path.exists():
+        print(f"[skip] {path.name} 不存在")
+        return
+    data = json.loads(path.read_text(encoding="utf-8"))
     changelog = data.setdefault("changelog", [])
-
-    for card in data.get("cards", []):
-        name, url = card.get("name", "?"), card.get("source_url", "")
+    for item in data.get(items_key, []):
+        name, url = item.get("name", "?"), item.get("source_url", "")
         try:
             new_hash = fetch_hash(url)
         except Exception as exc:  # 超时/403/网络错误：保留旧数据，不让 workflow 红
             changelog.append(f"{today} {name} 官网抓取失败（{type(exc).__name__}: {exc}），保留旧数据")
             print(f"[fail] {name}: {exc}")
             continue
-        old_hash = card.get("page_hash")
+        old_hash = item.get("page_hash")
         if old_hash is None:
             changelog.append(f"{today} {name} 首次记录官网页面 hash，后续每日对比")
             print(f"[init] {name}")
         elif new_hash != old_hash:
-            changelog.append(f"{today} {name} 官网页面有变化，待人工核实 benefits 是否调整")
+            changelog.append(f"{today} {name} 官网页面有变化，待人工核实{label}是否调整")
             print(f"[changed] {name}")
         else:
             print(f"[same] {name}")
-        card["page_hash"] = new_hash
-
+        item["page_hash"] = new_hash
     data["last_checked"] = today
-    DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
-                         encoding="utf-8")
-    print(f"last_checked -> {today}")
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8")
+    print(f"{path.name} last_checked -> {today}")
+
+
+def main() -> int:
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    for path, items_key, label in DATA_FILES:
+        check_file(path, items_key, label, today)
     return 0
 
 

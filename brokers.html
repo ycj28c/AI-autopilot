@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ralph Yang · 券商奖励</title>
+<style>
+  :root{--bg:#f6f7fb;--card:#ffffff;--text:#0f172a;--muted:#64748b;--accent:#4f46e5;--accent2:#06b6d4;--line:#e5e7f0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+  header{padding:64px 20px 44px;text-align:center;color:#fff;background:linear-gradient(135deg,#312e81 0%,#4f46e5 55%,#0891b2 100%)}
+  header h1{margin:0;font-size:34px;letter-spacing:-.5px;font-weight:800}
+  header p{color:rgba(255,255,255,.82);margin:12px 0 0;font-size:15px}
+  nav{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  nav a{color:#fff;text-decoration:none;padding:8px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.4);font-size:14px;font-weight:600}
+  nav a.on{background:#fff;color:#4338ca}
+  nav a:hover{background:rgba(255,255,255,.18)}
+  nav a.on:hover{background:#fff}
+  main{max-width:1024px;margin:0 auto;padding:8px 20px 20px}
+  h2{margin:40px 0 14px;font-size:21px;letter-spacing:-.3px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -12px rgba(15,23,42,.12);transition:transform .15s ease,box-shadow .15s ease}
+  .card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(15,23,42,.05),0 16px 32px -12px rgba(79,70,229,.25)}
+  .card h3{margin:0 0 10px;font-size:16.5px;letter-spacing:-.2px}
+  .tag{display:inline-block;background:#eef2ff;color:#4338ca;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:600;margin:0 6px 8px 0}
+  .tag.urgent{background:#fef2f2;color:#b91c1c}
+  .muted{color:var(--muted);font-size:13.5px;line-height:1.75}
+  ul.benefits{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.7}
+  ul.benefits li{margin:2px 0}
+  .big{color:var(--accent);font-weight:800;font-size:16px;line-height:1.5}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;padding:36px 20px 56px;line-height:1.9}
+  @media(max-width:560px){header{padding:44px 16px 34px}header h1{font-size:27px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>券商开户 / 转户奖励</h1>
+  <p>主流券商薅羊毛列表 · 只收官网公开条款 · 按截止日排序</p>
+  <nav>
+    <a href="index.html">💳 信用卡</a>
+    <a href="brokers.html" class="on">📈 券商奖励</a>
+  </nav>
+  <p id="data-updated" style="display:inline-block;margin-top:16px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:13.5px;font-weight:600"></p>
+</header>
+<main>
+  <h2>🎁 当前奖励</h2>
+  <p class="muted" style="margin:-6px 0 14px">本页只列信息，不构成开户/转户建议；不要仅为奖励搬动资产，先算清持有期、扣回规则与机会成本。奖励通常应税（可能收到 1099），条款随时变化，动手前请以券商官网条款为准并再次核实。</p>
+  <div class="grid" id="brokers"></div>
+</main>
+<footer>
+  奖励信息为官网公开条款整理，GitHub Actions 每日自动核查官网页面变化；页面变化后由人工复核修订。<br>
+  Built with Muse · AI-autopilot
+</footer>
+<script>
+// 数据在 brokers-data.json，由 GitHub Actions 每日抓取官网检测变化并更新 last_checked；
+// 下面是内嵌回退数据，fetch 失败时用它渲染，保证页面永不空白。
+const FALLBACK = {"brokers": [{"name": "Webull", "reward": "转户 2% match，最高 $5,000", "deadline": "2026-12-31", "tiers": ["ACATS 转入 ≥$2,000 起算，2% 只算到 $250,000（上限 $5,000）", "现金分 36 期等额月付"], "terms": ["仅限外部券商 ACATS 转入个人 cash/margin 账户；银行存款、内部转账不算；IRA/联名账户不参加", "须先在 app 点 Participate 报名；转户须在 2026-12-31 23:59 ET 前发起、期后 7 天内 settle", "须把转入金额维持到最后一期发放（约 3 年），中途取款可能失去后续期数", "首次转入 ≥$2,000 另报销转户费最高 $100；每 SSN/TIN 限一份；条款未限定新客、未列加州排除"], "source_url": "https://www.webull.com/ko-yield/1793759620931-9aaef0", "page_hash": null}, {"name": "moomoo", "reward": "入金得 NVDA 股票最高 $1,000 + 转户 3% Cash Coupon 最高 $600", "deadline": "2026-12-31", "tiers": ["净入金 ≥$500 得 $30 NVDA；≥$2,000 得 $100；≥$10,000 得 $200；≥$50,000 得 $400；≥$100,000 得 $1,000", "首次 ACATS 转入 3% Cash Coupon，只算前 $20,000（最高 $600），分 4 期在第 90/180/270/360 天解锁"], "terms": ["仅限从未入金/未转户者；两项可同时参加、各限一次；截止 2026-12-31 23:59 ET 前 settle", "入金档须维持对应净资产 60–180 天（按档位），跌破门槛失去该档奖励", "Cash Coupon 不是现金，解锁后 6 个月有效、仅限 app 内买入股票抵扣；解锁前须保留转入资产"], "source_url": "https://www.moomoo.com/us/support/topic4_410", "page_hash": null}, {"name": "Robinhood", "reward": "转户 bonus 邀请制（比例因人而异，官网不公布）+ IRA match 1%–3%", "deadline": "2026-12-28", "tiers": ["Taxable 转户：bonus = app 内向受邀客户显示的比例 × 转入资产价值，官网不公布公开比例", "IRA match：无 Gold 供款/转入/rollover 均 1%；Gold（$5/月）年度供款 3%（须保持订阅 1 年）"], "terms": ["Taxable 转户须直接收到 email 或 app 邀请才符合资格；本轮须在 2026-12-28 20:59 PT 前发起 ACATS 转户", "bonus 入账后 5 年 earn-out，提前取款按比例 chargeback；转户 ≥$7,500 报销转出费最高 $75", "IRA match 资金须留 5 年，否则可能收 Early IRA Match Removal Fee；限 50 州及 D.C.，加州可办"], "source_url": "https://robinhood.com/us/en/support/articles/transfer-bonus-december-2026/", "page_hash": null}, {"name": "SoFi Invest", "reward": "新户随机股票 $15–$3,000 + SoFi Plus 入金 1% match", "deadline": "2027-01-14", "tiers": ["新开第一个 Self-Directed 应税账户，45 天内入金 ≥$50，随机得 $15（85.49%）/$30/$75/$300/$3,000 股票", "SoFi Plus 会员现金入金（ACH）1% match，ACAT 转入排除；IRA 供款 2% match（至 2027-01-11）"], "terms": ["随机股票活动至 2027-01-14 23:59 ET；已有 Self-Directed 账户、Robo、IRA 不符合；明确含加州", "Plus 1% match 每笔入金 5 年持有期，提前取出按比例扣回；无公布截止日，可随时终止", "此前 1%/2% ACAT 转户 match 已过期，当前无公开阶梯转户现金奖励"], "source_url": "https://www.sofi.com/invest/clawpromotion3x/rules/", "page_hash": null}, {"name": "J.P. Morgan Self-Directed", "reward": "新开户最高 $1,000（存量客户转入最高 $2,500）", "deadline": "2027-01-21", "tiers": ["新户：转入 $5,000→$50；$25,000→$150；$100,000→$325；$250,000+→$1,000", "存量客户：$200,000→$625；$500,000→$1,200；$1,000,000+→$2,500（须 2027-01-07 前 enroll）"], "terms": ["新户须在 2027-01-21 前经官网页开户；45 天内从 JPMorganChase 外部转入现金/证券，内部资产不算", "新资金维持 90 天（市场亏损不扣），达标后 15 天内到账；每位客户每年限 1 次奖励", "条款未列州别限制，未见加州排除"], "source_url": "https://www.chase.com/personal/investments/online-investing/offers", "page_hash": null}, {"name": "tastytrade", "reward": "新客入金/转户 1.5% 现金 match，最高 $3,000（代码 MATCH27）", "deadline": "2027-01-31", "tiers": ["净入金 $2,500 起（得 $37.50）；$100,000 得 $1,500；$200,000 得 $3,000 封顶"], "terms": ["仅新客或开户未入金者；首笔存款须在 2027-01-31 23:59 CT 前 settle，之后 30 天窗口累计达标；代码须在首笔 settle 前输入", "match 入账后 24 个月内净入金须保持不低于达标金额，跌破全额扣回、无宽限；match 本身 24 个月不可取", "仅个人 cash/margin/portfolio margin/futures 账户，IRA/联名不参加；加州可办"], "source_url": "https://support.tastytrade.com/support/s/solutions/articles/1-5-Cash-Match-Promotion", "page_hash": null}, {"name": "E*TRADE", "reward": "开户入金最高 $10,000（代码 OFFER26 / 退休版 RETIRE26）", "deadline": "2027-02-28", "tiers": ["入金 $1,000→$50；$5,000→$150；$20,000→$300；$100,000→$600；$200,000→$1,000；$500,000→$1,500", "$1,000,000→$3,000；$1,500,000→$5,000；$2,000,000→$6,000；$5,000,000+→$10,000"], "terms": ["2027-02-28 前开新合格账户并填 code（经纪 OFFER26、退休 RETIRE26，阶梯相同）；限新 E*TRADE 客户", "开户后 60 天内入金，奖励在 60 天期满后 7 个工作日内发放", "新资金须来自外部账户并保持至少 12 个月，否则 credit 可被收回；未列加州排除"], "source_url": "https://us.etrade.com/promo/brokerage", "page_hash": null}, {"name": "Merrill Edge", "reward": "开户入金最高 $750（代码 750ME；BofA Rewards 档最高 $1,000）", "deadline": "", "tiers": ["750ME：$5,000→$50；$20,000→$125；$50,000→$200；$100,000→$350；$200,000+→$750", "1000BR（须 BofA Rewards 会员）：$250,000+→$1,000；基础档 600ME：$200,000+→$600"], "terms": ["开户时填 code 注册，45 天内入金 qualifying net new assets，维持至少 90 天，期满后 2 周内到账", "限新开个人 IRA 或 CMA（1000BR 已有账户也可）；每人限 1 个 CMA + 1 个 IRA，三档不可叠加", "官网未公布截止日，可随时变更或取消；内部账户转入不算；未见加州排除"], "source_url": "https://www.merrilledge.com/offers/me750", "page_hash": null}, {"name": "Public", "reward": "转户 1% match，无上限（taxable 与 IRA 均可）", "deadline": "", "tiers": ["每笔转入 ≥$100 得 1% 现金 match，分 60 期月付（约 5 年）", "转入 ≥$5,000 报销转出费最高 $100"], "terms": ["无公布截止日，Public 可随时终止；新老客均可，条款未限定新客", "无硬性锁定期、无 clawback，但取款按取款额 1% 永久削减未付 match；拿满需留满 60 个月", "从 Webull 转入走单独计划不适用本条款；未列加州排除"], "source_url": "https://help.public.com/en/articles/12293706-cash-bonus-to-transfer-1-match-on-acats-ira-transfers", "page_hash": null}, {"name": "Charles Schwab", "reward": "Starter Kit 新户 $50 股票（入金 $50）", "deadline": "", "tiers": ["开户后 30 天内存入 ≥$50 外部新资金，得 $50（默认拆成 S&P 500 前五股票碎股，可改留现金）"], "terms": ["仅限没有 Schwab 账户者、Schwab One 个人应税账户；无 promo code，经官网页开户自动 enroll", "官网未写持有期与截止日，可随时变更或终止；U.S. residents only，加州可办", "更大额阶梯官网只有合作渠道页（最高 $500）或 referral（最高 $1,000），非纯公开，未收录"], "source_url": "https://www.schwab.com/investing-starter-kit", "page_hash": null}], "changelog": ["2026-12-24 首次收录 10 家券商奖励，逐条经官网复核；Fidelity 官网核不到公开现金奖励，未收录"], "last_checked": "2026-12-24"};
+function relativeDay(dateStr){
+  const parts = String(dateStr).split("-").map(Number);
+  if(parts.length!==3 || parts.some(isNaN)) return "";
+  const then = new Date(parts[0], parts[1]-1, parts[2]);
+  const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diff = Math.round((today - then) / 86400000);
+  if(diff<=0) return "今天";
+  if(diff===1) return "昨天";
+  return `${diff} 天前`;
+}
+function daysLeft(dateStr){
+  if(!dateStr) return null;
+  const parts = String(dateStr).split("-").map(Number);
+  if(parts.length!==3 || parts.some(isNaN)) return null;
+  const then = new Date(parts[0], parts[1]-1, parts[2]);
+  const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.round((then - today) / 86400000);
+}
+function render(data){
+  const rel = relativeDay(data.last_checked);
+  document.getElementById("data-updated").textContent = `数据更新于 ${data.last_checked}${rel?`（${rel}）`:""}`;
+  const list = [...(data.brokers||[])].sort((a,b)=>{
+    const da=a.deadline||"9999-12-31", db=b.deadline||"9999-12-31";
+    return da<db?-1:da>db?1:0;
+  });
+  document.getElementById("brokers").innerHTML = list.map(b=>{
+    const left = daysLeft(b.deadline);
+    const deadlineTag = b.deadline
+      ? `<span class="tag${left!==null&&left<=14?" urgent":""}">截止 ${b.deadline}${left!==null?(left<0?"（已过期）":`（剩 ${left} 天）`):""}</span>`
+      : `<span class="tag">无公布截止日</span>`;
+    return `<div class="card"><h3>${b.name}</h3>
+      ${deadlineTag}
+      <div class="big">${b.reward||""}</div>
+      ${b.tiers?`<ul class="benefits">${b.tiers.map(t=>`<li>${t}</li>`).join("")}</ul>`:""}
+      ${b.terms?`<ul class="benefits">${b.terms.map(t=>`<li>${t}</li>`).join("")}</ul>`:""}
+      ${b.source_url?`<div class="muted" style="margin-top:8px">来源：<a href="${b.source_url}" target="_blank" rel="noopener">券商官网条款</a></div>`:""}
+    </div>`;
+  }).join("");
+}
+render(FALLBACK);
+fetch("brokers-data.json", {cache:"no-cache"})
+  .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data=>{ if(data.brokers && data.brokers.length) render(data); })
+  .catch(()=>{ /* 保留内嵌回退数据 */ });
+</script>
+</body>
+</html>

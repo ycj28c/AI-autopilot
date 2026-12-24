@@ -31,6 +31,11 @@
   input,select{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:#fbfcfe;color:var(--text);margin-bottom:10px;font-size:14px;outline:none}
   input:focus,select:focus{border-color:#a5b4fc;box-shadow:0 0 0 3px rgba(99,102,241,.15)}
   .row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+  nav{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  nav a{color:#fff;text-decoration:none;padding:8px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.4);font-size:14px;font-weight:600}
+  nav a.on{background:#fff;color:#4338ca}
+  nav a:hover{background:rgba(255,255,255,.18)}
+  nav a.on:hover{background:#fff}
   footer{text-align:center;color:var(--muted);font-size:12.5px;padding:36px 20px 56px;line-height:1.9}
   @media(max-width:560px){header{padding:44px 16px 34px}header h1{font-size:27px}}
 </style>
@@ -39,6 +44,10 @@
 <header>
   <h1>Ralph Yang 的信用卡小站</h1>
   <p>热门新卡记录 · 我的卡包 · 这笔刷哪张 · 下一张推荐</p>
+  <nav>
+    <a href="index.html" class="on">💳 信用卡</a>
+    <a href="brokers.html">📈 券商奖励</a>
+  </nav>
   <p id="data-updated" style="display:inline-block;margin-top:16px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:13.5px;font-weight:600"></p>
 </header>
 <main>

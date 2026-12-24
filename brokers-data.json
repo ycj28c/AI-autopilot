@@ -1,0 +1,177 @@
+{
+  "brokers": [
+    {
+      "name": "Webull",
+      "reward": "转户 2% match，最高 $5,000",
+      "deadline": "2026-12-31",
+      "tiers": [
+        "ACATS 转入 ≥$2,000 起算，2% 只算到 $250,000（上限 $5,000）",
+        "现金分 36 期等额月付"
+      ],
+      "terms": [
+        "仅限外部券商 ACATS 转入个人 cash/margin 账户；银行存款、内部转账不算；IRA/联名账户不参加",
+        "须先在 app 点 Participate 报名；转户须在 2026-12-31 23:59 ET 前发起、期后 7 天内 settle",
+        "须把转入金额维持到最后一期发放（约 3 年），中途取款可能失去后续期数",
+        "首次转入 ≥$2,000 另报销转户费最高 $100；每 SSN/TIN 限一份；条款未限定新客、未列加州排除"
+      ],
+      "source_url": "https://www.webull.com/ko-yield/1793759620931-9aaef0",
+      "page_hash": "2184515fbdb17c0378cc7f165a4632fc289db660864b4d96140f17ad3796aaf5"
+    },
+    {
+      "name": "moomoo",
+      "reward": "入金得 NVDA 股票最高 $1,000 + 转户 3% Cash Coupon 最高 $600",
+      "deadline": "2026-12-31",
+      "tiers": [
+        "净入金 ≥$500 得 $30 NVDA；≥$2,000 得 $100；≥$10,000 得 $200；≥$50,000 得 $400；≥$100,000 得 $1,000",
+        "首次 ACATS 转入 3% Cash Coupon，只算前 $20,000（最高 $600），分 4 期在第 90/180/270/360 天解锁"
+      ],
+      "terms": [
+        "仅限从未入金/未转户者；两项可同时参加、各限一次；截止 2026-12-31 23:59 ET 前 settle",
+        "入金档须维持对应净资产 60–180 天（按档位），跌破门槛失去该档奖励",
+        "Cash Coupon 不是现金，解锁后 6 个月有效、仅限 app 内买入股票抵扣；解锁前须保留转入资产"
+      ],
+      "source_url": "https://www.moomoo.com/us/support/topic4_410",
+      "page_hash": "f549ad1c2545f950dd6107dc0cbbe2ddf4c2b77cabc6b02f91df251cdef61492"
+    },
+    {
+      "name": "Robinhood",
+      "reward": "转户 bonus 邀请制（比例因人而异，官网不公布）+ IRA match 1%–3%",
+      "deadline": "2026-12-28",
+      "tiers": [
+        "Taxable 转户：bonus = app 内向受邀客户显示的比例 × 转入资产价值，官网不公布公开比例",
+        "IRA match：无 Gold 供款/转入/rollover 均 1%；Gold（$5/月）年度供款 3%（须保持订阅 1 年）"
+      ],
+      "terms": [
+        "Taxable 转户须直接收到 email 或 app 邀请才符合资格；本轮须在 2026-12-28 20:59 PT 前发起 ACATS 转户",
+        "bonus 入账后 5 年 earn-out，提前取款按比例 chargeback；转户 ≥$7,500 报销转出费最高 $75",
+        "IRA match 资金须留 5 年，否则可能收 Early IRA Match Removal Fee；限 50 州及 D.C.，加州可办"
+      ],
+      "source_url": "https://robinhood.com/us/en/support/articles/transfer-bonus-december-2026/",
+      "page_hash": "23abd0465d4b332ada56ab38fb1ed562e0957c13a9a2d61ebb9250d1d38bd174"
+    },
+    {
+      "name": "SoFi Invest",
+      "reward": "新户随机股票 $15–$3,000 + SoFi Plus 入金 1% match",
+      "deadline": "2027-01-14",
+      "tiers": [
+        "新开第一个 Self-Directed 应税账户，45 天内入金 ≥$50，随机得 $15（85.49%）/$30/$75/$300/$3,000 股票",
+        "SoFi Plus 会员现金入金（ACH）1% match，ACAT 转入排除；IRA 供款 2% match（至 2027-01-11）"
+      ],
+      "terms": [
+        "随机股票活动至 2027-01-14 23:59 ET；已有 Self-Directed 账户、Robo、IRA 不符合；明确含加州",
+        "Plus 1% match 每笔入金 5 年持有期，提前取出按比例扣回；无公布截止日，可随时终止",
+        "此前 1%/2% ACAT 转户 match 已过期，当前无公开阶梯转户现金奖励"
+      ],
+      "source_url": "https://www.sofi.com/invest/clawpromotion3x/rules/",
+      "page_hash": "47b3127c1a2b9743ff2648e1bc9ea357b2fe1530d352f0d1cccd57c16ae018d1"
+    },
+    {
+      "name": "J.P. Morgan Self-Directed",
+      "reward": "新开户最高 $1,000（存量客户转入最高 $2,500）",
+      "deadline": "2027-01-21",
+      "tiers": [
+        "新户：转入 $5,000→$50；$25,000→$150；$100,000→$325；$250,000+→$1,000",
+        "存量客户：$200,000→$625；$500,000→$1,200；$1,000,000+→$2,500（须 2027-01-07 前 enroll）"
+      ],
+      "terms": [
+        "新户须在 2027-01-21 前经官网页开户；45 天内从 JPMorganChase 外部转入现金/证券，内部资产不算",
+        "新资金维持 90 天（市场亏损不扣），达标后 15 天内到账；每位客户每年限 1 次奖励",
+        "条款未列州别限制，未见加州排除"
+      ],
+      "source_url": "https://www.chase.com/personal/investments/online-investing/offers",
+      "page_hash": "3ca9edb4d39401f888bf658301181a9df6d5c4a1ead90630cfd0d154a633562d"
+    },
+    {
+      "name": "tastytrade",
+      "reward": "新客入金/转户 1.5% 现金 match，最高 $3,000（代码 MATCH27）",
+      "deadline": "2027-01-31",
+      "tiers": [
+        "净入金 $2,500 起（得 $37.50）；$100,000 得 $1,500；$200,000 得 $3,000 封顶"
+      ],
+      "terms": [
+        "仅新客或开户未入金者；首笔存款须在 2027-01-31 23:59 CT 前 settle，之后 30 天窗口累计达标；代码须在首笔 settle 前输入",
+        "match 入账后 24 个月内净入金须保持不低于达标金额，跌破全额扣回、无宽限；match 本身 24 个月不可取",
+        "仅个人 cash/margin/portfolio margin/futures 账户，IRA/联名不参加；加州可办"
+      ],
+      "source_url": "https://support.tastytrade.com/support/s/solutions/articles/1-5-Cash-Match-Promotion",
+      "page_hash": "56cc3142d2e2f6e8859e7ab95da1284b60e0f3088666507a7e0c68c218a5381a"
+    },
+    {
+      "name": "E*TRADE",
+      "reward": "开户入金最高 $10,000（代码 OFFER26 / 退休版 RETIRE26）",
+      "deadline": "2027-02-28",
+      "tiers": [
+        "入金 $1,000→$50；$5,000→$150；$20,000→$300；$100,000→$600；$200,000→$1,000；$500,000→$1,500",
+        "$1,000,000→$3,000；$1,500,000→$5,000；$2,000,000→$6,000；$5,000,000+→$10,000"
+      ],
+      "terms": [
+        "2027-02-28 前开新合格账户并填 code（经纪 OFFER26、退休 RETIRE26，阶梯相同）；限新 E*TRADE 客户",
+        "开户后 60 天内入金，奖励在 60 天期满后 7 个工作日内发放",
+        "新资金须来自外部账户并保持至少 12 个月，否则 credit 可被收回；未列加州排除"
+      ],
+      "source_url": "https://us.etrade.com/promo/brokerage",
+      "page_hash": "8c6b8d125f161c4d8cb5432a55cfd7f613b1fbfbc0fc299d09665cc9f9849003"
+    },
+    {
+      "name": "Merrill Edge",
+      "reward": "开户入金最高 $750（代码 750ME；BofA Rewards 档最高 $1,000）",
+      "deadline": "",
+      "tiers": [
+        "750ME：$5,000→$50；$20,000→$125；$50,000→$200；$100,000→$350；$200,000+→$750",
+        "1000BR（须 BofA Rewards 会员）：$250,000+→$1,000；基础档 600ME：$200,000+→$600"
+      ],
+      "terms": [
+        "开户时填 code 注册，45 天内入金 qualifying net new assets，维持至少 90 天，期满后 2 周内到账",
+        "限新开个人 IRA 或 CMA（1000BR 已有账户也可）；每人限 1 个 CMA + 1 个 IRA，三档不可叠加",
+        "官网未公布截止日，可随时变更或取消；内部账户转入不算；未见加州排除"
+      ],
+      "source_url": "https://www.merrilledge.com/offers/me750",
+      "page_hash": "19bc27ee7d53016023c0c3555ee22ca4f5c8a142ed3426bdb3bbc0c4fa42fee2"
+    },
+    {
+      "name": "Public",
+      "reward": "转户 1% match，无上限（taxable 与 IRA 均可）",
+      "deadline": "",
+      "tiers": [
+        "每笔转入 ≥$100 得 1% 现金 match，分 60 期月付（约 5 年）",
+        "转入 ≥$5,000 报销转出费最高 $100"
+      ],
+      "terms": [
+        "无公布截止日，Public 可随时终止；新老客均可，条款未限定新客",
+        "无硬性锁定期、无 clawback，但取款按取款额 1% 永久削减未付 match；拿满需留满 60 个月",
+        "从 Webull 转入走单独计划不适用本条款；未列加州排除"
+      ],
+      "source_url": "https://help.public.com/en/articles/12293706-cash-bonus-to-transfer-1-match-on-acats-ira-transfers",
+      "page_hash": "b0d1b1c818177cada57a585ce2995f6dcfdcecf83a30b7550d4123787831f321"
+    },
+    {
+      "name": "Charles Schwab",
+      "reward": "Starter Kit 新户 $50 股票（入金 $50）",
+      "deadline": "",
+      "tiers": [
+        "开户后 30 天内存入 ≥$50 外部新资金，得 $50（默认拆成 S&P 500 前五股票碎股，可改留现金）"
+      ],
+      "terms": [
+        "仅限没有 Schwab 账户者、Schwab One 个人应税账户；无 promo code，经官网页开户自动 enroll",
+        "官网未写持有期与截止日，可随时变更或终止；U.S. residents only，加州可办",
+        "更大额阶梯官网只有合作渠道页（最高 $500）或 referral（最高 $1,000），非纯公开，未收录"
+      ],
+      "source_url": "https://www.schwab.com/investing-starter-kit",
+      "page_hash": "c30a690b744659df13be7d22b4ee157059f03f4b8c189d4a41f3cb8e69f03c78"
+    }
+  ],
+  "changelog": [
+    "2026-12-24 首次收录 10 家券商奖励，逐条经官网复核；Fidelity 官网核不到公开现金奖励，未收录",
+    "2026-12-24 Webull 首次记录官网页面 hash，后续每日对比",
+    "2026-12-24 moomoo 首次记录官网页面 hash，后续每日对比",
+    "2026-12-24 Robinhood 首次记录官网页面 hash，后续每日对比",
+    "2026-12-24 SoFi Invest 首次记录官网页面 hash，后续每日对比",
+    "2026-12-24 J.P. Morgan Self-Directed 首次记录官网页面 hash，后续每日对比",
+    "2026-12-24 tastytrade 首次记录官网页面 hash，后续每日对比",
+    "2026-12-24 E*TRADE 首次记录官网页面 hash，后续每日对比",
+    "2026-12-24 Merrill Edge 首次记录官网页面 hash，后续每日对比",
+    "2026-12-24 Public 首次记录官网页面 hash，后续每日对比",
+    "2026-12-24 Charles Schwab 首次记录官网页面 hash，后续每日对比"
+  ],
+  "last_checked": "2026-12-24"
+}
