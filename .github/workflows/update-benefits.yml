@@ -1,6 +1,6 @@
 name: Update card benefits data
 
-# 每日自动核查四张卡的发卡行官网页面有无变化，更新 data.json 并 push。
+# 每日自动核查信用卡与券商奖励官网页面有无变化，更新 data.json 与 brokers-data.json 并 push。
 # 注意：脚本只做页面 hash 变化检测，不能理解 benefits 语义变化；
 # changelog 出现「待人工核实」时由 Muse 定时任务对照官网核实并修订内容。
 on:
@@ -27,18 +27,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Check issuer pages and update data.json
+      - name: Check issuer/broker pages and update data files
         run: python3 scripts/update_benefits.py
 
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- data.json; then
-            echo "data.json 无变化，不提交"
+          if git diff --quiet -- data.json brokers-data.json; then
+            echo "data.json / brokers-data.json 无变化，不提交"
             exit 0
           fi
-          git add data.json
+          git add data.json brokers-data.json
           git commit -m "chore: daily benefits check $(date -u +%F) (auto)"
           git push
-
