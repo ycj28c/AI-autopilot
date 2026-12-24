@@ -31,7 +31,7 @@
         "Cash Coupon 不是现金，解锁后 6 个月有效、仅限 app 内买入股票抵扣；解锁前须保留转入资产"
       ],
       "source_url": "https://www.moomoo.com/us/support/topic4_410",
-      "page_hash": "f549ad1c2545f950dd6107dc0cbbe2ddf4c2b77cabc6b02f91df251cdef61492"
+      "page_hash": "edba555fc47065ad0fb502251697d09f10760a3f3bdd7cc1253aca9e00fc8af4"
     },
     {
       "name": "Robinhood",
@@ -110,7 +110,7 @@
         "新资金须来自外部账户并保持至少 12 个月，否则 credit 可被收回；未列加州排除"
       ],
       "source_url": "https://us.etrade.com/promo/brokerage",
-      "page_hash": "8c6b8d125f161c4d8cb5432a55cfd7f613b1fbfbc0fc299d09665cc9f9849003"
+      "page_hash": "d51aa926daa8cbad7c0e4feb5389a8103751d9f417177cf5d97917410b7f1d4e"
     },
     {
       "name": "Merrill Edge",
@@ -171,7 +171,9 @@
     "2026-12-24 E*TRADE 首次记录官网页面 hash，后续每日对比",
     "2026-12-24 Merrill Edge 首次记录官网页面 hash，后续每日对比",
     "2026-12-24 Public 首次记录官网页面 hash，后续每日对比",
-    "2026-12-24 Charles Schwab 首次记录官网页面 hash，后续每日对比"
+    "2026-12-24 Charles Schwab 首次记录官网页面 hash，后续每日对比",
+    "2026-12-24 moomoo 官网页面有变化，待人工核实奖励条款是否调整",
+    "2026-12-24 E*TRADE 官网页面有变化，待人工核实奖励条款是否调整"
   ],
   "last_checked": "2026-12-24"
 }
