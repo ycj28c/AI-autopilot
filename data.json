@@ -14,7 +14,7 @@
       "fee": 0,
       "name": "Coinbase One Card",
       "note": "全场比特币返现，按 Coinbase 资产分档",
-      "page_hash": "c9f72bfa7472dc6b29638787f64b23c294e470fcc4c2838db3d1f3e8fe2118ff",
+      "page_hash": "0a85415d07b54fc570a622a59f9a45fd26079c5f0f0685ffa37e35ae104db0ba",
       "rates": {
         "daily": 2,
         "dining": 2,
@@ -103,6 +103,7 @@
     "2026-12-24 United Quest 首次记录官网页面 hash，后续每日对比",
     "2026-12-24 Coinbase One Card 首次记录官网页面 hash，后续每日对比",
     "2026-12-28 Coinbase One Card 已人工核实官网（12-25~12-27 页面变化）：核心 benefits 无变化（2%/2.5%/3%/4% 分档、每月 $10,000 上限、旅行门户 5%、Preferred/Premium credit $100/$600 均同前），页面变化为动态内容，待核实条目已清理",
+    "2026-12-29 Coinbase One Card 官网页面有变化，待人工核实benefits是否调整",
     "2026-12-29 Coinbase One Card 官网页面有变化，待人工核实benefits是否调整"
   ],
   "last_checked": "2026-12-29"
