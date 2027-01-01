@@ -14,7 +14,7 @@
       "fee": 0,
       "name": "Coinbase One Card",
       "note": "全场比特币返现，按 Coinbase 资产分档",
-      "page_hash": "b616fc9da8e028c57fe57372b4245e36100b71a3e5940154a29f76efb3603cc3",
+      "page_hash": "e91e1e24e70661853efc19a4a263c5653b95a74f077c854c9872f1482559c434",
       "rates": {
         "daily": 2,
         "dining": 2,
@@ -85,7 +85,7 @@
       "fee": 350,
       "name": "United Quest",
       "note": "UA 里程 + 2 件免费托运行李 + $200 TravelBank",
-      "page_hash": "79de76bdb84e037de7bd3951202c7bdc03e2f45230c38c0f812f30bdbe206104",
+      "page_hash": "11b482df22d73ab48829d3a159d890b355fbebcb0a4b591e66b250740ff5b5b2",
       "rates": {
         "daily": 1,
         "dining": 2,
@@ -106,7 +106,9 @@
     "2026-12-29 Coinbase One Card 官网页面有变化，待人工核实benefits是否调整",
     "2026-12-29 Coinbase One Card 官网页面有变化，待人工核实benefits是否调整",
     "2026-12-30 Coinbase One Card 官网页面有变化，待人工核实benefits是否调整",
-    "2026-12-31 Coinbase One Card 官网页面有变化，待人工核实benefits是否调整"
+    "2026-12-31 Coinbase One Card 官网页面有变化，待人工核实benefits是否调整",
+    "2027-01-01 Coinbase One Card 官网页面有变化，待人工核实benefits是否调整",
+    "2027-01-01 United Quest 官网页面有变化，待人工核实benefits是否调整"
   ],
-  "last_checked": "2026-12-31"
+  "last_checked": "2027-01-01"
 }

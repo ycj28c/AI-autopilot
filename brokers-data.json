@@ -15,7 +15,7 @@
         "首次转入 ≥$2,000 另报销转户费最高 $100；每 SSN/TIN 限一份；条款未限定新客、未列加州排除"
       ],
       "source_url": "https://www.webull.com/ko-yield/1793759620931-9aaef0",
-      "page_hash": "2184515fbdb17c0378cc7f165a4632fc289db660864b4d96140f17ad3796aaf5"
+      "page_hash": "269a09167bd15928b6d1044cde40f7070820ffbda266dddadeca8f0df1efa333"
     },
     {
       "name": "moomoo",
@@ -31,7 +31,7 @@
         "Cash Coupon 不是现金，解锁后 6 个月有效、仅限 app 内买入股票抵扣；解锁前须保留转入资产"
       ],
       "source_url": "https://www.moomoo.com/us/support/topic4_410",
-      "page_hash": "ea9086f6e4b71a0c116059bc2a54f8bf64dd90febbf3de113f37e628419f6576"
+      "page_hash": "ad551f0415461252e7b5c95c1a7c824ef52acd1387a605f625ec2d9660d72db2"
     },
     {
       "name": "Robinhood",
@@ -47,7 +47,7 @@
         "IRA match 资金须留 5 年，否则可能收 Early IRA Match Removal Fee；限 50 州及 D.C.，加州可办"
       ],
       "source_url": "https://robinhood.com/us/en/support/articles/transfer-bonus-december-2026/",
-      "page_hash": "23abd0465d4b332ada56ab38fb1ed562e0957c13a9a2d61ebb9250d1d38bd174"
+      "page_hash": "f64458d76d863b4b7dee3353abe466072b4a93601444503a94f1a7069a441e3b"
     },
     {
       "name": "SoFi Invest",
@@ -63,7 +63,7 @@
         "此前 1%/2% ACAT 转户 match 已过期，当前无公开阶梯转户现金奖励"
       ],
       "source_url": "https://www.sofi.com/invest/clawpromotion3x/rules/",
-      "page_hash": "47b3127c1a2b9743ff2648e1bc9ea357b2fe1530d352f0d1cccd57c16ae018d1"
+      "page_hash": "1ea2b16ba1b1a91cd15c7aad8d68c2141a5aa892e508ce48bb21d774d2c76aa0"
     },
     {
       "name": "J.P. Morgan Self-Directed",
@@ -79,7 +79,7 @@
         "条款未列州别限制，未见加州排除"
       ],
       "source_url": "https://www.chase.com/personal/investments/online-investing/offers",
-      "page_hash": "3ca9edb4d39401f888bf658301181a9df6d5c4a1ead90630cfd0d154a633562d"
+      "page_hash": "83bc288fb26bfdb5816b2a3ff3d2d49e5819fef01b40430aa3c8750b2b197197"
     },
     {
       "name": "tastytrade",
@@ -110,7 +110,7 @@
         "新资金须来自外部账户并保持至少 12 个月，否则 credit 可被收回；未列加州排除"
       ],
       "source_url": "https://us.etrade.com/promo/brokerage",
-      "page_hash": "1275d154fea8e5756535780b4dc330547613c076b32e926cecf7bb4621b73d03"
+      "page_hash": "4d9d10601744f09129c2afc8483fc932775f1a57db995dbd4e03e182d0b6c90a"
     },
     {
       "name": "Merrill Edge",
@@ -126,7 +126,7 @@
         "官网未公布截止日，可随时变更或取消；内部账户转入不算；未见加州排除"
       ],
       "source_url": "https://www.merrilledge.com/offers/me750",
-      "page_hash": "19bc27ee7d53016023c0c3555ee22ca4f5c8a142ed3426bdb3bbc0c4fa42fee2"
+      "page_hash": "8c5c1c8d9fbbd69497d7a51585f1f1f4965891113b1acbf3a0435c5525544e35"
     },
     {
       "name": "Public",
@@ -185,7 +185,14 @@
     "2026-12-30 moomoo 官网页面有变化，待人工核实奖励条款是否调整",
     "2026-12-30 E*TRADE 官网页面有变化，待人工核实奖励条款是否调整",
     "2026-12-31 moomoo 官网页面有变化，待人工核实奖励条款是否调整",
-    "2026-12-31 E*TRADE 官网页面有变化，待人工核实奖励条款是否调整"
+    "2026-12-31 E*TRADE 官网页面有变化，待人工核实奖励条款是否调整",
+    "2027-01-01 Webull 官网页面有变化，待人工核实奖励条款是否调整",
+    "2027-01-01 moomoo 官网页面有变化，待人工核实奖励条款是否调整",
+    "2027-01-01 Robinhood 官网页面有变化，待人工核实奖励条款是否调整",
+    "2027-01-01 SoFi Invest 官网页面有变化，待人工核实奖励条款是否调整",
+    "2027-01-01 J.P. Morgan Self-Directed 官网页面有变化，待人工核实奖励条款是否调整",
+    "2027-01-01 E*TRADE 官网页面有变化，待人工核实奖励条款是否调整",
+    "2027-01-01 Merrill Edge 官网页面有变化，待人工核实奖励条款是否调整"
   ],
-  "last_checked": "2026-12-31"
+  "last_checked": "2027-01-01"
 }
